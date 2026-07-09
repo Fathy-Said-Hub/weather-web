@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- الشمس المشرقة باللون البرتقالي/الأصفر -->
+  <circle cx="40" cy="24" r="10" fill="#F97316"/>
+  <circle cx="40" cy="24" r="7" fill="#FACC15"/>
+  <!-- السحابة النظيفة الناعمة -->
+  <path d="M44 32a12 12 0 0 0-22.8-4.1A8 8 0 0 0 14 36a8 8 0 0 0 8 8h22a10 10 0 0 0 0-20Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+</svg>
