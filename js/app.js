@@ -50,24 +50,6 @@ const fetchData = async (searchItem, days) => {
         parentTemp.children[5].children[1].textContent = data.current.cloud + '%';
         parentTemp.children[6].children[1].textContent = data.current.wind_kph + 'km/h';
 
-        data.forecast.forecastday.forEach((element, index) => {
-            if (index === 0) {
-                return;
-            } else {
-                const icon = 'https:' + data.forecast.forecastday[index].day.condition.icon;
-                const myDate = new Date(data.forecast.forecastday[index].date);
-                const dayName = Intl.DateTimeFormat('en-US', {
-                    weekday: 'long',
-                }).format(myDate);
-                const day = dayName;
-                const status = data.forecast.forecastday[index].day.condition.text;
-                const temp = data.forecast.forecastday[index].day.avgtemp_c + '°';
-                const myContainer = createDiv();
-                myContainer.append(createImg(icon), createSpan(day), createH2(status), createSpan(temp));
-                parentForecast.appendChild(myContainer);
-            }
-        });
-
         const weatherDictionary = {
             1000: 'sunny',
 
@@ -79,6 +61,8 @@ const fetchData = async (searchItem, days) => {
             1147: 'cloudy',
 
             1063: 'rain',
+            1150: 'rain',
+            1153: 'rain',
             1180: 'rain',
             1183: 'rain',
             1186: 'rain',
@@ -87,21 +71,57 @@ const fetchData = async (searchItem, days) => {
             1195: 'rain',
             1240: 'rain',
             1243: 'rain',
+            1246: 'rain',
             1273: 'rain',
             1276: 'rain',
 
             1066: 'snow',
+            1069: 'snow',
+            1072: 'snow',
             1114: 'snow',
+            1117: 'snow',
+            1168: 'snow',
+            1171: 'snow',
+            1198: 'snow',
+            1201: 'snow',
+            1204: 'snow',
+            1207: 'snow',
             1210: 'snow',
             1213: 'snow',
             1216: 'snow',
             1219: 'snow',
             1222: 'snow',
             1225: 'snow',
+            1237: 'snow',
+            1249: 'snow',
+            1252: 'snow',
             1255: 'snow',
-            1258: 'snow'
+            1258: 'snow',
+            1261: 'snow',
+            1264: 'snow',
+            1279: 'snow',
+            1282: 'snow',
         };
         const code = data.current.condition.code;
+
+        data.forecast.forecastday.forEach((element, index) => {
+            if (index === 0) {
+                return;
+            } else {
+                const icon = 'https:' + data.forecast.forecastday[index].day.condition.icon;
+                const myDate = new Date(data.forecast.forecastday[index].date);
+                const dayName = Intl.DateTimeFormat('en-US', {
+                    weekday: 'long',
+                }).format(myDate);
+                const day = dayName;
+                const status = weatherDictionary[code];
+                const temp = data.forecast.forecastday[index].day.avgtemp_c + '°';
+                const myContainer = createDiv();
+                myContainer.append(createImg(icon), createSpan(day), createH2(status), createSpan(temp));
+                parentForecast.appendChild(myContainer);
+            }
+        });
+
         container.classList.remove('sunny', 'rain', 'snow', 'cloudy');
         container.classList.add(weatherDictionary[code]);
     } catch (err) {
